@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIB Cafe</title>
+    {% load static %}
+    <link rel="shortcut icon" href="{% static 'website/pics/logo copy 2.png' %}">
+    {% include 'website/components/css.html' %}
+</head>
+
+<body>
+    {% include 'website/components/header.html' %}
+   
+
+    <main>
+        {% block body %}{% endblock body %}
+
+
+    </main>
+    {% include 'website/components/footer.html' %}
+    {% include 'website/components/js.html' %}
+</body>
+
+</html>

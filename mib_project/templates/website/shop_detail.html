@@ -1,0 +1,646 @@
+{% extends 'website/components/base.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+    :root {
+        --coffee-primary: #c7a17a;
+        --coffee-dark: #101010;
+        --coffee-accent: #e6d5b8;
+        --soft-bg: #fdfdfd;
+        --glass-bg: rgba(255, 255, 255, 0.8);
+        --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.12);
+        --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    body {
+        background-color: var(--soft-bg);
+    }
+
+    /* Modern Breadcrumb */
+    .modern-breadcrumb {
+        padding: 40px 0 20px;
+    }
+
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+    }
+
+    .breadcrumb-item a {
+        color: #888;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .breadcrumb-item a:hover {
+        color: var(--coffee-primary);
+    }
+
+    .breadcrumb-item.active {
+        color: var(--coffee-dark);
+        font-weight: 700;
+    }
+
+    /* Product Section */
+    .product-master-container {
+        padding-bottom: 100px;
+    }
+
+    .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: var(--shadow-xl);
+        border-radius: 20px;
+        
+    }
+
+    /* Gallery */
+    .gallery-wrapper {
+        position: sticky;
+        top: 100px;
+    }
+
+    .main-swiper {
+        border-radius: 30px;
+        overflow: hidden;
+        background: #fff;
+        aspect-ratio: 1/1;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .main-swiper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transition: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .main-swiper .swiper-slide:hover img {
+        transform: scale(1.1);
+    }
+
+    .thumb-swiper {
+        margin-top: 20px;
+    }
+
+    .thumb-slide {
+        width: 100px !important;
+        height: 100px !important;
+        border-radius: 15px;
+        overflow: hidden;
+        cursor: pointer;
+        opacity: 0.5;
+        transition: 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .thumb-slide.swiper-slide-thumb-active {
+        opacity: 1;
+        border-color: var(--coffee-primary);
+        transform: translateY(-5px);
+    }
+
+    .thumb-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Product Details */
+    .product-content-card {
+        padding: 50px;
+    }
+
+    .badge-category {
+        display: inline-block;
+        padding: 8px 20px;
+        background: var(--coffee-accent);
+        color: var(--coffee-dark);
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .product-name {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: var(--coffee-dark);
+        line-height: 1.1;
+        margin-bottom: 15px;
+    }
+
+    .price-tag {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--coffee-primary);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: baseline;
+    }
+
+    .price-tag span {
+        font-size: 1.2rem;
+        margin-right: 5px;
+    }
+
+    .rating-mini {
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .stars-modern {
+        color: #ffc107;
+    }
+
+    .description-text {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    /* Actions */
+    .action-group {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .modern-qty {
+        display: flex;
+        align-items: center;
+        background: #f0f0f0;
+        border-radius: 50px;
+        padding: 8px;
+    }
+
+    .qty-btn {
+        width: 45px;
+        height: 45px;
+        border: none;
+        background: #fff;
+        border-radius: 50%;
+        font-weight: 900;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .qty-btn:hover {
+        background: var(--coffee-primary);
+        color: #fff;
+    }
+
+    .qty-input {
+        width: 60px;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+    }
+
+    .btn-add-to-cart {
+        flex-grow: 1;
+        background: var(--coffee-dark);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.4s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-decoration: none;
+    }
+
+    .btn-add-to-cart:hover {
+        background: var(--coffee-primary);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(199, 161, 122, 0.3);
+        color: #fff;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding-top: 40px;
+        border-top: 1px solid #eee;
+    }
+
+    .feature-item {
+        text-align: center;
+    }
+
+    .feature-item i {
+        font-size: 1.5rem;
+        color: var(--coffee-primary);
+        margin-bottom: 10px;
+    }
+
+    .feature-item p {
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    /* Tabs Section */
+    .details-tabs {
+        margin-top: 80px;
+    }
+
+    .nav-pills-modern {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+
+    .nav-pills-modern .nav-link {
+        padding: 15px 35px;
+        border-radius: 50px;
+        background: #fff;
+        color: #888;
+        font-weight: 800;
+        text-transform: uppercase;
+        transition: 0.3s;
+        border: 1px solid #eee;
+    }
+
+    .nav-pills-modern .nav-link.active {
+        background: var(--coffee-primary);
+        color: #fff;
+        border-color: var(--coffee-primary);
+        box-shadow: 0 10px 25px rgba(199, 161, 122, 0.2);
+    }
+
+    /* Review Cards */
+    .review-card-modern {
+        background: #fff;
+        padding: 30px;
+        border-radius: 25px;
+        margin-bottom: 25px;
+        border: 1px solid #f0f0f0;
+        transition: 0.3s;
+    }
+
+    .review-card-modern:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .initials-circle {
+        width: 50px;
+        height: 50px;
+        background: var(--coffee-accent);
+        color: var(--coffee-dark);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+    }
+
+    /* Review Form */
+    .write-review-panel {
+        background: var(--coffee-dark);
+        color: #fff;
+        padding: 40px;
+        border-radius: 35px;
+        position: sticky;
+        top: 100px;
+    }
+
+    .form-input-modern {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 15px 20px;
+        border-radius: 15px;
+        color: #fff;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .form-input-modern:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--coffee-primary);
+        outline: none;
+    }
+
+    .rating-selector {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 5px;
+        margin-bottom: 25px;
+    }
+
+    .rating-selector input {
+        display: none;
+    }
+
+    .rating-selector label {
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .rating-selector label:hover,
+    .rating-selector label:hover~label,
+    .rating-selector input:checked~label {
+        color: var(--coffee-primary);
+    }
+
+    @media (max-width: 991px) {
+        .product-name {
+            font-size: 2.5rem;
+        }
+
+        .product-content-card {
+            padding: 30px;
+        }
+
+        .gallery-wrapper {
+            position: static;
+            margin-bottom: 40px;
+        }
+    }
+</style>
+
+<div class="container modern-breadcrumb mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'shop' %}">Our Menu</a></li>
+            <li class="breadcrumb-item active">{{ menu.name }}</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="product-master-container">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left: Gallery -->
+            <div class="col-lg-6">
+                <div class="gallery-wrapper">
+                    <div class="swiper main-swiper">
+                        <div class="swiper-wrapper">
+                           {% for img in images %}
+                           {% if img %}
+                            <div class="swiper-slide">
+                                <img src="{{ img.url }}" alt="{{ menu.name }}">
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="swiper-button-next" style="color: var(--coffee-primary)"></div>
+                        <div class="swiper-button-prev" style="color: var(--coffee-primary)"></div>
+                    </div>
+
+                    <div thumbsSlider="" class="swiper thumb-swiper">
+                        <div class="swiper-wrapper">
+                           {% for img in images%}
+                           {% if img %}
+                            <div class="swiper-slide thumb-slide">
+                                <img src="{{ img.url }}">
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="col-lg-6">
+                <div class="product-content-card glass-card">
+                    <span class="badge-category text-light">{{ menu.brand.name }}</span>
+                    <h1 class="product-name">{{ menu.name }}</h1>
+                    <h4>Category:<span class=" text-muted">{{menu.category.name}}</span></h4>
+                    <div class="rating-mini">
+                        <div class="stars-modern">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-muted small">({{ total_review }} Reviews)</span>
+                    </div>
+
+                    <div class="price-tag">
+                        <span>Ks</span>{{ menu.price }}
+                    </div>
+
+                    <p class="description-text">
+                        {{ menu.description }}
+                    </p>
+
+                    <div class="action-group">
+                       
+                        <a href="{% url 'add_cart' menu.id %}" class="btn-add-to-cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </a>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-leaf"></i>
+                            <p>Organic</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <p>Fast Delivery</p>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-award"></i>
+                            <p>Premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Section -->
+        <div class="details-tabs">
+            <ul class="nav nav-pills nav-pills-modern" id="pills-tab" role="tablist">
+                <li class="nav-item">
+                    <button class="nav-link active" id="pills-desc-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-desc" type="button">Description</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-reviews-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-reviews" type="button">Reviews ({{ total_review }})</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="pills-related-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-related" type="button">Related</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="pills-tabContent">
+                <!-- Description -->
+                <div class="tab-pane fade show active" id="pills-desc">
+                    <div class="glass-card p-50 m-4">
+                        <h3 class="mb-10 m-2 fw-bold">Artisanal Details</h3>
+                        <div class="rich-text-content m-2" style="line-height: 1; color: #666;">
+                            {{ menu.description }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews -->
+                <div class="tab-pane fade" id="pills-reviews">
+                    <div class="row g-5">
+                        <div class="col-lg-7">
+                            <div class="reviews-list">
+                                {% for review in menu.reviews.all %}
+                                <div class="review-card-modern">
+                                    <div class="d-flex align-items-center gap-3 mb-20">
+                                        {% if user.profile.photo %}
+                                        <img src="{{user.profile.photo.url}}" class="initials-circle">
+                                        {% else %}
+                                        <p class="initials-circle">{{review.username|first|upper}}</p>
+                                        {% endif %}
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">{{ review.username }}</h6>
+                                            <div class="stars-modern small">
+                                                {% for i in "12345" %}
+                                                <i
+                                                    class="{% if forloop.counter <= review.rating %}fas{% else %}far{% endif %} fa-star"></i>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        <span class="ms-auto text-muted small">{{ review.created_at|date:"M d, Y" }}</span>
+                                    </div>
+                                    <p class="mb-0 text-muted">{{ review.description }}</p>
+                                </div>
+                                {% empty %}
+                                <div class="text-center py-5">
+                                    <i class="far fa-comment-dots fa-3x text-muted mb-20"></i>
+                                    <p>Be the first to review this product!</p>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="write-review-panel">
+                                <h4 class="mb-30">Share Your Experience</h4>
+                                <form action="" method="post">
+                                    {% csrf_token %}
+                                    <input type="text" name="username" class="form-input-modern" placeholder="Full Name"
+                                        required>
+                                    <input type="email" name="email" class="form-input-modern"
+                                        placeholder="Email Address" required>
+
+                                    <label class="d-block mb-10 small text-white-50">Your Rating</label>
+                                    <div class="rating-selector">
+                                        {% for i in "54321" %}
+                                        <input type="radio" name="rating" id="star{{i}}" value="{{i}}" required>
+                                        <label for="star{{i}}"><i class="fas fa-star"></i></label>
+                                        {% endfor %}
+                                    </div>
+
+                                    <textarea name="description" class="form-input-modern" rows="4"
+                                        placeholder="How was your coffee?" required></textarea>
+                                    <button type="submit" class="btn-add-to-cart w-100 mt-20"
+                                        style="background: var(--coffee-primary)">
+                                        Post Review
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related -->
+                <div class="tab-pane fade" id="pills-related">
+                    <div class="swiper related-swiper">
+                        <div class="swiper-wrapper d-flex">
+                            {% for related in related_menu %}
+                            <div class="swiper-slide rounded-30">
+                                <div class="glass-card p-20 text-center h-80">
+                                    <div class="rounded-30 overflow-hidden mb-20" style="aspect-ratio: 1/1">
+                                        <a href="{% url 'shop_detail' related.id %}">
+                                            <img src="{{ related.image.url|default:'/static/website/pics/img5.jpg' }}"
+                                                class="img-fluid w-100 h-100" style="object-fit: cover">
+                                        </a>
+                                    </div>
+                                    <h6 class="fw-bold mb-10">{{ related.name }}</h6>
+                                    <div class="text-primary fw-bold mb-15">{{ related.price }} Ks</div>
+                                    <a href="{% url 'add_cart' related.id %}" class="btn-add-to-cart py-10"
+                                        style="font-size: 0.8rem">
+                                        Add to Cart
+                                    </a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="swiper-pagination mt-40"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Swiper initialization
+        const thumbsSwiper = new Swiper(".thumb-swiper", {
+            spaceBetween: 15,
+            slidesPerView: 4,
+            freeMode: true,
+            watchSlidesProgress: true,
+        });
+
+        const mainSwiper = new Swiper(".main-swiper", {
+            spaceBetween: 10,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+            thumbs: {
+                swiper: thumbsSwiper,
+            },
+        });
+
+        const relatedSwiper = new Swiper(".related-swiper", {
+            slidesPerView: 1,
+            spaceBetween: 25,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                576: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
+                1024: { slidesPerView: 4 }
+            }
+        });
+
+        // Quantity controls
+        const qtyInp = document.getElementById('main-qty');
+        document.getElementById('inc-qty').addEventListener('click', () => qtyInp.value = parseInt(qtyInp.value) + 1);
+        document.getElementById('dec-qty').addEventListener('click', () => {
+            if (qtyInp.value > 1) qtyInp.value = parseInt(qtyInp.value) - 1;
+        });
+    });
+</script>
+
+{% endblock body %}

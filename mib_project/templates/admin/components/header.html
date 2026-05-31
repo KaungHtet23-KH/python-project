@@ -1,0 +1,207 @@
+{% load static %}
+<!--sidebar wrapper -->
+<div class="sidebar-wrapper" data-simplebar="true">
+	<div class="sidebar-header">
+		<div>
+			<img src="{% static 'website/pics/logo copy 2.png' %}" class="logo-icon" alt="logo icon">
+		</div>
+		<div>
+			<h4 class="logo-text">MI<span class="text-primary">B</span></h4>
+		</div>
+		<div class="toggle-icon ms-auto"><i class="bx bx-arrow-back"></i>
+		</div>
+	</div>
+	<!--navigation-->
+	<ul class="metismenu" id="menu">
+		<li>
+			<a href="javascript:;" class="has-arrow">
+				<div class="parent-icon"><i class="bx bx-grid-alt"></i>
+				</div>
+				<div class="menu-title">Dashboard</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'dashboard' %}"><i class="bx bx-grid-alt"></i>Dashboard</a>
+				</li>
+
+			</ul>
+
+		</li>
+		<li>
+			<a class="has-arrow" href="javascript:;">
+				<div class="parent-icon"><i class="bx bx-group"></i>
+				</div>
+				<div class="menu-title">Team member</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'member_list' %}"><i class="bx bx-list-ul"></i>Member list</a>
+				</li>
+
+			</ul>
+		</li>
+		<li>
+			<a class="has-arrow" href="javascript:;">
+				<div class="parent-icon"><i class="bx bx-award"></i>
+				</div>
+				<div class="menu-title">Brand</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'brand_list' %}"><i class="bx bx-list-ul"></i>Brand list</a>
+				</li>
+
+			</ul>
+		</li>
+
+
+		<li>
+			<a href="javascript:;" class="has-arrow">
+				<div class="parent-icon"><i class="bx bx-coffee"></i>
+				</div>
+				<div class="menu-title">Menu</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'product_list' %}"><i class="bx bx-food-menu"></i>Menu list</a>
+				</li>
+				<li> <a href="{% url 'category_list' %}"><i class="bx bx-category"></i>Category list</a>
+				</li>
+			</ul>
+		</li>
+		<li>
+			<a class="has-arrow" href="javascript:;">
+				<div class="parent-icon"><i class="bx bx-news"></i>
+				</div>
+				<div class="menu-title">Blog </div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'blog_list' %}"><i class="bx bx-edit"></i>Blog list</a>
+				</li>
+				<li> <a href="{% url 'tag_list' %}"><i class="bx bx-tag"></i>Tag list</a>
+				</li>
+
+			</ul>
+		</li>
+		<li>
+			<a class="has-arrow" href="javascript:;">
+				<div class="parent-icon"><i class="bx bx-table"></i>
+				</div>
+				<div class="menu-title">Table</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'table_list' %}"><i class="bx bx-spreadsheet"></i>Table list</a>
+				</li>
+				<li> <a href="{% url 'status_table' %}"><i class="bx bx-info-circle"></i>Status Table</a>
+				</li>
+			</ul>
+		</li>
+
+
+		<li>
+			<a class="has-arrow" href="javascript:;">
+				<div class="parent-icon"><i class="bx bx-file"></i>
+				</div>
+				<div class="menu-title">Invoice</div>
+			</a>
+			<ul>
+				<li> <a href="{% url 'invoice' %}"><i class="bx bx-receipt"></i>Invoice</a>
+				</li>
+
+			</ul>
+		</li>
+
+	</ul>
+	<!--end navigation-->
+</div>
+<!--end sidebar wrapper -->
+<!--start header -->
+<header>
+	<div class="topbar d-flex align-items-center">
+		<nav class="navbar navbar-expand gap-3">
+			<div class="mobile-toggle-menu"><i class="bx bx-menu"></i>
+			</div>
+
+			{% if messages %}
+			{% for message in messages %}
+			<div class="toast  align-items-center border-0 show text-bg-{{ message.tags }}" role="alert">
+
+				<div class="toast-body">
+					<div class="marquee">
+						<span class="text text-bg-{{message.tags}}">{{ message }}</span>
+					</div>
+				</div>
+
+			</div>
+			{% endfor %}
+			{% endif %}
+			<div class="top-menu ms-auto">
+				<ul class="navbar-nav align-items-center gap-1">
+
+
+					<li class="nav-item dark-mode d-none d-sm-flex">
+						<a class="nav-link dark-mode-icon" href="javascript:;"><i class="bx bx-moon"></i>
+						</a>
+					</li>
+
+
+
+					<li class="nav-item dropdown dropdown-large">
+						<a class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative" href="#"
+							data-bs-toggle="dropdown"><span class="alert-count">7</span>
+							<i class="bx bx-bell"></i>
+						</a>
+						<div class="dropdown-menu dropdown-menu-end">
+							<a href="javascript:;">
+								<div class="msg-header">
+									<p class="msg-header-title">Notifications</p>
+
+								</div>
+							</a>
+
+							<a href="javascript:;">
+								<div class="text-center msg-footer">
+									<button class="btn btn-primary w-100">View All Notifications</button>
+								</div>
+							</a>
+						</div>
+					</li>
+
+				</ul>
+			</div>
+
+			<div class="user-box dropdown px-3">
+				<a class="d-flex align-items-center nav-link dropdown-toggle gap-3 dropdown-toggle-nocaret" href="#"
+					role="button" data-bs-toggle="dropdown" aria-expanded="false">
+					{% if user.profile.photo %}
+					<img src="{{ user.profile.photo.url }}" class="user-img" alt="user avatar">
+					{% else %}
+					<img src="{% static 'admin/pics/avatar-2.png' %}" class="user-img" alt="user avatar">
+					{% endif %}
+					<div class="user-info">
+						<p class="user-name mb-0">{{ user.get_full_name|default:user.username }}</p>
+						<p class="designattion mb-0">{{ user.profile.position|default:"Administrator" }}</p>
+					</div>
+				</a>
+				<ul class="dropdown-menu dropdown-menu-end">
+					<li><a class="dropdown-item d-flex align-items-center" href="{% url 'profile' %}"><i
+								class="bx bx-user fs-5"></i><span>Profile</span></a>
+					</li>
+					<li><a class="dropdown-item d-flex align-items-center" href="javascript:;"><i
+								class="bx bx-cog fs-5"></i><span>Settings</span></a>
+					</li>
+					<li><a class="dropdown-item d-flex align-items-center" href="{% url 'home' %}"><i
+								class="bx bx-home-circle fs-5"></i><span>View site</span></a>
+					</li>
+					<li>
+						<div class="dropdown-divider mb-0"></div>
+					</li>
+					<li><a class="dropdown-item d-flex align-items-center" href="{% url 'logout' %}"><i
+								class="bx bx-log-out-circle fs-5"></i><span>Logout</span></a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+	</div>
+</header>
+<!--end header -->
+<!--start page wrapper -->
+
+<!--end page wrapper -->
+<!--start overlay-->

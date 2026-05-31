@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MIB Cafe - Verify OTP</title>
+	<link href="{% static 'admin/styles/bootstrap.min.css' %}" rel="stylesheet">
+	<link href="{% static 'admin/styles/app.css' %}" rel="stylesheet">
+	<link
+		href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+		rel="stylesheet">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+	<style>
+		body {
+			background-color: #f4f1ea;
+			background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+			height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			margin: 0;
+			font-family: 'Poppins', sans-serif;
+			overflow: hidden;
+		}
+
+		.auth-card {
+			background: #ffffff;
+			border-radius: 4px;
+			padding: 50px 40px;
+			width: 100%;
+			max-width: 450px;
+			box-shadow:
+				0 1px 3px rgba(0, 0, 0, 0.12),
+				0 10px 20px rgba(0, 0, 0, 0.05),
+				0 20px 40px rgba(0, 0, 0, 0.05);
+			transition: all 0.4s ease;
+			position: relative;
+			border: 1px solid #e0e0e0;
+			text-align: center;
+		}
+
+		.auth-card::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			border: 1px solid #f0f0f0;
+			margin: 10px;
+			pointer-events: none;
+		}
+
+		.logo-section {
+			margin-bottom: 35px;
+		}
+
+		.logo-section img {
+			width: 60px;
+			margin-bottom: 15px;
+			filter: grayscale(0.2);
+		}
+
+		.logo-section h4 {
+			color: #2c2c2c;
+			font-family: 'Playfair Display', serif;
+			font-weight: 700;
+			letter-spacing: 2px;
+			font-size: 1.5rem;
+			text-transform: uppercase;
+		}
+
+		.icon-box {
+			margin-bottom: 25px;
+			color: #2c2c2c;
+		}
+
+		.icon-box i {
+			font-size: 3rem;
+		}
+
+		.form-label {
+			color: #555;
+			font-size: 12px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			margin-bottom: 15px;
+			display: block;
+		}
+
+		.form-control {
+			background: #fafafa;
+			border: 1px solid #dcdcdc;
+			color: #333;
+			padding: 15px;
+			border-radius: 2px;
+			font-size: 18px;
+			transition: all 0.3s ease;
+			text-align: center;
+			letter-spacing: 8px;
+			font-weight: 600;
+		}
+
+		.form-control:focus {
+			background: #fff;
+			border-color: #2c2c2c;
+			color: #000;
+			box-shadow: none;
+		}
+
+		.btn-auth {
+			background: #2c2c2c;
+			border: none;
+			padding: 14px;
+			border-radius: 2px;
+			font-weight: 600;
+			margin-top: 30px;
+			transition: all 0.3s;
+			color: #fff;
+			text-transform: uppercase;
+			letter-spacing: 2px;
+			font-size: 13px;
+			width: 100%;
+		}
+
+		.btn-auth:hover {
+			background: #000;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+			color: #fff;
+		}
+
+		.toggle-links {
+			margin-top: 30px;
+			color: #777;
+			font-size: 13px;
+			letter-spacing: 0.5px;
+		}
+
+		.toggle-links a {
+			color: #2c2c2c;
+			text-decoration: none;
+			font-weight: 600;
+			border-bottom: 1px solid #2c2c2c;
+			padding-bottom: 2px;
+		}
+
+		.toggle-links a:hover {
+			color: #000;
+			border-bottom-color: #000;
+		}
+
+		.alert {
+			border-radius: 2px;
+			font-size: 12px;
+			margin-bottom: 25px;
+			border: 1px solid transparent;
+		}
+
+		.instruction-text {
+			color: #777;
+			font-size: 14px;
+			margin-bottom: 30px;
+			line-height: 1.6;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="auth-card">
+		{% if messages %}
+		{% for message in messages %}
+		<div class="toast align-items-center border-0 show text-bg-{{ message.tags }}" role="alert">
+
+			<div class="toast-body">
+				<div class="marquee">
+					<span>{{ message }}</span>
+				</div>
+			</div>
+
+		</div>
+		{% endfor %}
+		{% endif %}
+		<div class="logo-section">
+			<img src="{% static 'website/pics/logo copy 2.png' %}" alt="Logo">
+			<h4>MI<span class="text-muted">B</span> CAFE</h4>
+		</div>
+
+		<div class="icon-box">
+			<i class='bx bx-shield-quarter'></i>
+		</div>
+
+		<h5 style="font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Verify OTP
+		</h5>
+		<p class="instruction-text">We've sent a 8-digit verification code to your email. Please enter it below to
+			complete your registration.</p>
+
+		
+
+		<form method="POST" action="{% url 'otp' %}">
+			{% csrf_token %}
+			<div class="mb-4">
+				<label class="form-label">Verification Code</label>
+				<input type="text" name="otp" class="form-control" placeholder="00000000" maxlength="8" required
+					autofocus>
+			</div>
+
+			<button type="submit" class="btn btn-auth">Verify & Register</button>
+		</form>
+
+		<div class="toggle-links">
+			Didn't receive the code? <a href="{% url 'register' %}">Resend Code</a>
+		</div>
+	</div>
+
+	<script src="{% static 'admin/scripts/bootstrap.bundle.min.js' %}"></script>
+</body>
+
+</html>

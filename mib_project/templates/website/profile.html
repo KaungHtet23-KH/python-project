@@ -1,0 +1,172 @@
+{% extends base_template %}
+{% load static %}
+{% block body_class %}profile-page{% endblock body_class %}
+
+{% block body %}
+<div class="{% if base_template == 'admin/components/base.html' %}page-wrapper{% else %}container-fluid py-5 bg-theme mt-5 pt-5 transition-all min-vh-100{% endif %}">
+    <div class="{% if base_template == 'admin/components/base.html' %}page-content{% else %}container mt-4{% endif %}">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-4 mb-4" >
+                <div class="card border-theme bg-card shadow-sm rounded-4 overflow-hidden" >
+                    <div class="card-body p-5 text-center" style="background-image: url('{% static "website/pics/bg.jpeg"%}'); background-position:center; background-size:cover;">
+                        <div class="position-relative d-inline-block mb-4">
+                            {% if profile.photo %}
+                            <img src="{{ profile.photo.url }}"
+                                class="rounded-circle shadow-sm border  border-4 border-theme"
+                                style= "width: 150px; height: 150px; object-fit: cover;" alt="{{ user.username }}">
+                            {% else %}
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm border border-4 border-theme"
+                                style="width: 150px; height: 150px; font-size: 4rem;">
+                                {{ user.username|first|upper }}
+                            </div>
+                            {% endif %}
+                            <label for="photo-upload"
+                                class="position-absolute bottom-0 end-0 bg-card text-primary rounded-circle shadow-sm p-2 border border-theme"
+                                style="cursor: pointer;">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                        </div>
+                        <h3 class="fw-bold mb-1 text-light ">{{ user.get_full_name|default:user.username }}</h3>
+                        <p class="text-muted-theme small mb-4">@{{ user.username }}</p>
+
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'dashboard' %}" class="btn btn-outline-primary rounded-3 btn-sm">Back to
+                                Dashboard</a>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-theme-alt border-top  p-4">
+                        <div class="d-flex justify-content-around text-center">
+                            <div>
+                                <h6 class="fw-bold mb-0 ">Member Since</h6>
+                                <p class="text-muted-theme small mb-0">{{ user.date_joined|date:"M Y" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Form -->
+            <div class="col-lg-8">
+                <div class="card  bg-card shadow-sm rounded-4 overflow-hidden">
+                    <div class="card-header bg-theme-alt py-4 border-bottom ">
+                        <h4 class="fw-bold mb-0 ps-3 ">Account Settings</h4>
+                    </div>
+                    <div class="card-body p-4 p-lg-5">
+                        
+                        <form action="{% url 'profile' %}" method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <input type="file" name="photo" id="photo-upload" class="d-none"
+                                onchange="this.form.submit()">
+
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold text-uppercase ls-1">First
+                                        Name</label>
+                                    <input type="text" name="first_name"
+                                        class="form-control bg-theme-alt  rounded-3 p-3"
+                                        value="{{ user.first_name }}" placeholder="Your first name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold  text-uppercase ls-1">Last
+                                        Name</label>
+                                    <input type="text" name="last_name"
+                                        class="form-control bg-theme-alt rounded-3 p-3"
+                                        value="{{ user.last_name }}" placeholder="Your last name">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold  text-uppercase ls-1">Position
+                                        </label>
+                                    <input type="text" name="position"
+                                        class="form-control bg-theme-alt  rounded-3 p-3"
+                                        value="{{ profile.position|default:'' }}" placeholder="eg. Web Designer">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-bold  text-uppercase ls-1">Email
+                                        Address</label>
+                                    <input type="email" name="email"
+                                        class="form-control bg-theme-alt border-theme text-theme rounded-3 p-3"
+                                        value="{{ user.email }}" placeholder="your@email.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-bold  text-uppercase ls-1">Phone
+                                        Number</label>
+                                    <input type="text" name="phone"
+                                        class="form-control bg-theme-alt  rounded-3 p-3"
+                                        value="{{ profile.phone|default:'' }}" placeholder="+95 (9) 000-000-000">
+                                </div>
+                                <div class="col-md-6">
+                                    <label
+                                        class="form-label small fw-bold text-uppercase ls-1">Address</label>
+                                    <input type="text" name="address"
+                                        class="form-control bg-theme-alt  rounded-3 p-3"
+                                        value="{{ profile.address|default:'' }}" placeholder="City, Country">
+                                </div>
+                                <div class="col-12">
+                                    <label
+                                        class="form-label small fw-bold  text-uppercase ls-1">Bio</label>
+                                    <textarea name="bio"
+                                        class="form-control bg-theme-alt rounded-3 p-3" rows="4"
+                                        placeholder="Tell us about yourself...">{{ profile.bio|default:'' }}</textarea>
+                                </div>
+                                <div class="col-12 mt-5">
+                                    <button type="submit"
+                                        class="btn btn-primary btn-lg rounded-3 px-5 fw-bold shadow-sm transition-all hover-up">
+                                        Save Changes <i class="fas fa-check-circle ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ls-1 {
+        letter-spacing: 1px;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .hover-up:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .animate-fade-up {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+</style>
+{% endblock body %}

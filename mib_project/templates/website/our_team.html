@@ -1,0 +1,156 @@
+{% extends 'website/components/base.html' %}
+{% load static %}
+{% block body %}
+
+<!-- breadcrumb-area -->
+<section class="breadcrumb-area d-flex align-items-center" style="background-image:url('{% static "website/pics/bdrc-bg.jpg" %}')">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-12 col-lg-12">
+                <div class="breadcrumb-wrap text-center">
+                    <div class="breadcrumb-title">
+                        <h2>Team</h2>
+                        <div class="breadcrumb-wrap">
+
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Team </li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- breadcrumb-area-end -->
+<!-- team-area -->
+<section class="team-area fix p-relative pt-120 pb-90">
+    <div class="container">
+        <div class="row">
+            {% for team in teams %}
+            <div class="col-xl-3">
+                <div class="single-team mb-45">
+                    <div class="team-thumb">
+                        <div class="brd">
+                            {% if team.image %}
+                            <img src="{{team.image.url}}" style="aspect-ratio: 1/1;" alt="img">
+                            {% else %}
+                            <i class="fa fa-image"></i>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h4>{{team.member}}</h4>
+                        <p>{{team.member_position|default:None}}</p>
+                        <div class="team-social">
+                            <ul>
+                                {% if team.facebook %}
+                                <li><a href="{{team.facebook}}"><i class="fab fa-facebook-f"></i></a></li>
+                                {% else %} <li><a href="#"><i class="fab fa-facebook-f"></i></a></li> {% endif %}
+                                {% if team.tiktok %}
+                                <li> <a href="https://www.tiktok.com/@{{ team.tiktok|cut:'@' }}"><i class="fab fa-tiktok"></i></a></li>
+                                {% else %}<li> <a href="#"><i class="fab fa-tiktok"></i></a></li>{% endif %}
+                                {% if team.instagram %}
+                                <li><a href="https://www.instagram.com/{{ team.instagram|cut:'@' }}/"><i class="fab fa-instagram"></i></a></li>
+                                {% else %}<li><a href="#"><i class="fab fa-instagram"></i></a></li>{% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+           
+            
+        </div>
+    </div>
+</section>
+<!-- team-area-end -->
+<!-- skill-area -->
+<section id="skill" class="skill-area p-relative fix" style="background: #3f271e;">
+    <div class="animations-01"><img src="{% static 'website/pics/an-img-05.png' %}" alt="contact-bg-an-05"></div>
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="skills-content s-about-content">
+                    <div class="skills-title pb-20">
+                        <h5><span class="circle-left"><img src="{% static 'website/pics/circle-left-w.png' %}" alt="img"></span> Coffee We Use
+                        </h5>
+                        <h2>
+                            We Offer Wide Selection of Coffee
+                        </h2>
+                    </div>
+                    <p>Vestibulum non ornare nunc. Maecenas a metus in est iaculis pretium. Aliquam ullamcorper nibh
+                        lacus, ac suscipit ipsum consequat porttitor.</p>
+                    <div class="skills-content s-about-content mt-20">
+                        <div class="skills">
+                            <div class="skill mb-30">
+                                <div class="skill-name">Qulity Production</div>
+                                <div class="skill-bar">
+                                    <div class="skill-per" id="80"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-30">
+                                <div class="skill-name">Maintenance Services</div>
+                                <div class="skill-bar">
+                                    <div class="skill-per" id="90"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-30">
+                                <div class="skill-name">Product Managment</div>
+                                <div class="skill-bar">
+                                    <div class="skill-per" id="70"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12 pr-30">
+                <div class="skills-img">
+                    <img src="{% static 'website/pics/skills-img.png' %}" alt="img" class="img">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- skill-area-end -->
+<!-- newslater-area -->
+<section class="newslater-area p-relative pt-120 pb-120" style="background-color: #f7f5f1;">
+    <div class="animations-01"><img src="{% static 'website/pics/an-img-07.png' %}" alt="contact-bg-an-05"></div>
+    <div class="container">
+        <div class="row justify-content-center align-items-center text-center">
+            <div class="col-xl-9 col-lg-9">
+                <div class="section-title center-align mb-40 text-center wow fadeInDown animated"
+                    data-animation="fadeInDown" data-delay=".4s">
+                    <h5><span class="circle-left"><img src="{% static 'website/pics/circle-left.png' %}" alt="img"></span> Newsletter</h5>
+                    <h2>
+                        Get Best Offers On The Coffee
+                    </h2>
+                    <p>With the subscription, enjoy your favourite coffees without having to think about it</p>
+                </div>
+                <form name="ajax-form" id="contact-form4" action="#" method="post" class="contact-form newslater">
+                    <div class="form-group">
+                        <input class="form-control" id="email2" name="email" type="email"
+                            placeholder="Your Email Address" value="" required="">
+                        <button type="submit" class="btn btn-custom" id="send2">Subscribe Now</button>
+                    </div>
+                    <!-- /Form-email -->
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- newslater-aread-end -->
+
+{% endblock body %}

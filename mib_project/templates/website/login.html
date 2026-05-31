@@ -1,0 +1,369 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIB Cafe - Access</title>
+    <link href="{% static 'admin/styles/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/styles/app.css' %}" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f1ea;
+            background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: scroll-left 8s linear infinite;
+        }
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 4px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.12),
+                0 10px 20px rgba(0, 0, 0, 0.05),
+                0 20px 40px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px solid #f0f0f0;
+            margin: 10px;
+            pointer-events: none;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-section img {
+            width: 60px;
+            margin-bottom: 15px;
+            filter: grayscale(0.2);
+        }
+
+        .logo-section h4 {
+            color: #2c2c2c;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .form-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-label {
+            color: #555;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            background: #fafafa;
+            border: 1px solid #dcdcdc;
+            color: #333;
+            padding: 12px 15px;
+            border-radius: 2px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: #fff;
+            border-color: #2c2c2c;
+            color: #000;
+            box-shadow: none;
+        }
+
+        .input-group-text {
+            background: #fafafa;
+            border: 1px solid #dcdcdc;
+            color: #888;
+            border-radius: 2px 0 0 2px !important;
+        }
+
+        .form-control.border-start-0 {
+            border-radius: 0 2px 2px 0 !important;
+        }
+
+        .btn-auth {
+            background: #2c2c2c;
+            border: none;
+            padding: 14px;
+            border-radius: 2px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .btn-auth:hover {
+            background: #000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #fff;
+        }
+
+        .toggle-links {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        .toggle-links a {
+            color: #2c2c2c;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid #2c2c2c;
+            padding-bottom: 2px;
+        }
+
+        .toggle-links a:hover {
+            color: #000;
+            border-bottom-color: #000;
+        }
+
+        .alert {
+            border-radius: 2px;
+            font-size: 12px;
+            margin-bottom: 25px;
+            border: 1px solid transparent;
+        }
+
+        #register-form {
+            display: none;
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: #bbb;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 15px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tab-btn.active {
+            color: #2c2c2c;
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-card">
+        <div class="logo-section">
+            <img src="{% static 'website/pics/logo copy 2.png' %}" alt="Logo">
+            <h4>MI<span class="text-muted">B</span> CAFE</h4>
+        </div>
+        <div class="toast-container p-3">
+            {% if messages %}
+            {% for message in messages %}
+            <div class="toast align-items-center border-0 show text-bg-{{ message.tags }}" role="alert">
+                <div class="toast-body">
+                    <div class="marquee">
+                        <span>{{ message }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <div class="tabs-container">
+            <button class="tab-btn active" id="login-tab">Sign In</button>
+            <button class="tab-btn" id="register-tab">Register</button>
+        </div>
+
+
+
+        <div class="form-container">
+
+            <!-- Login Form -->
+            <form method="POST" action="{% url 'login' %}" id="login-form" class="animate-fade">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class='bx bx-user'></i></span>
+                        <input type="text" name="username" class="form-control border-start-0" placeholder="Username"
+                            required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class='bx bx-lock-alt'></i></span>
+                        <input type="password" name="password" class="form-control border-start-0"
+                            placeholder="Password" required>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="rememberMe">
+                        <label class="form-check-label text-muted" for="rememberMe" style="font-size: 12px;">Remember
+                            Me</label>
+                    </div>
+                    <a href="javascript:;" style="font-size: 12px; color: #777; text-decoration: none;">Forgot
+                        Password?</a>
+                </div>
+                <button type="submit" class="btn btn-auth w-100 ">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form method="POST" action="{% url 'register' %}" id="register-form" class="animate-fade">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class='bx bx-user'></i></span>
+                        <input type="text" name="username" class="form-control border-start-0" placeholder="Username"
+                            required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class='bx bx-envelope'></i></span>
+                        <input type="email" name="email" class="form-control border-start-0" placeholder="Email"
+                            required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text border-end-0"><i class='bx bx-lock-alt'></i></span>
+                        <input type="password" name="password" class="form-control border-start-0"
+                            placeholder="Password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-auth w-100">Create Account</button>
+            </form>
+        </div>
+
+        <div class="toggle-links" id="toggle-text">
+            New to MIB Cafe? <a href="javascript:;" id="go-to-register">Register</a>
+        </div>
+    </div>
+
+    <script src="{% static 'admin/scripts/bootstrap.bundle.min.js' %}"></script>
+    <script>
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const toggleLink = document.getElementById('go-to-register');
+        const toggleText = document.getElementById('toggle-text');
+
+        function showLogin() {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            toggleText.innerHTML = "New to MIB Cafe? <a href='javascript:;' id='go-to-register'>Register</a>";
+            document.getElementById('go-to-register').addEventListener('click', showRegister);
+        }
+
+        function showRegister() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            toggleText.innerHTML = "Have an account? <a href='javascript:;' id='go-to-login'>Sign In</a>";
+            document.getElementById('go-to-login').addEventListener('click', showLogin);
+        }
+
+        loginTab.addEventListener('click', showLogin);
+        registerTab.addEventListener('click', showRegister);
+        toggleLink.addEventListener('click', showRegister);
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var toastElList = [].slice.call(document.querySelectorAll(".toast"));
+            toastElList.map(function (toastEl) {
+                return new bootstrap.Toast(toastEl, { delay: 8000 }).show();
+            });
+        });
+
+    </script>
+</body>
+
+</html>
