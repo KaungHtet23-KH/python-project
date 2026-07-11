@@ -150,7 +150,55 @@ class Review(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return f'{self.menu.name}-{self.rating}-{self.username}'
-    
+
+
+class Order(models.Model):
+    STATUS_CHOICES = [('pending', 'Pending'), ('paid', 'Paid'), ('cancelled', 'Cancelled')]
+    user = models.ForeignKey(User, on_delete=models.CASCADE, blank=True, null=True)
+    customer_name = models.CharField(max_length=255, blank=True, null=True)
+    customer_email = models.EmailField(blank=True, null=True)
+    customer_address = models.TextField(blank=True, null=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+    tax_rate = models.DecimalField(max_digits=5, decimal_places=2, default=3.00)
+
+    def __str__(self):
+        return f'Order {self.id} - {self.customer_name}'
+
+    @property
+    def subtotal(self):
+        return sum(item.total_price for item in self.items.all())
+
+    @property
+    def tax(self):
+        return self.subtotal * (self.tax_rate / 100)
+
+    @property
+    def grand_total(self):
+        return self.subtotal + self.tax
+
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    product = models.ForeignKey(CoffeeModel, on_delete=models.CASCADE)
+    quantity = models.PositiveIntegerField(default=1)
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+
+    def __str__(self):
+        return f'{self.quantity}x {self.product.name}'
+
+    @property
+    def total_price(self):
+        return self.price * self.quantity
+
+
+class Invoice(models.Model):
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name='invoice')
+    invoice_number = models.CharField(max_length=50, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'Invoice {self.invoice_number}'
 
 
 

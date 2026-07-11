@@ -2,6 +2,47 @@
 {% load static %}
 {% block body %}
 
+<style>
+    .invoice-header {
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+    }
+    .invoice-title {
+        color: #1f2937;
+        font-weight: 700;
+        font-size: 2rem;
+    }
+    .invoice-status {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+    .status-paid {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+    .invoice-table thead {
+        background-color: #f3f4f6;
+    }
+    .invoice-table th {
+        color: #374151;
+        font-weight: 600;
+    }
+    .total-row {
+        background-color: #f9fafb;
+        font-weight: 700;
+    }
+    .company-details h2 {
+        color: #111827;
+        font-weight: 700;
+    }
+    .customer-details h3 {
+        color: #374151;
+        font-weight: 600;
+    }
+</style>
+
 <div class="page-wrapper">
     <div class="page-content">
         <!--breadcrumb-->
@@ -12,138 +53,126 @@
                     <ol class="breadcrumb mb-0 p-0">
                         <li class="breadcrumb-item"><a href="{% url 'dashboard' %}"><i class="bx bx-home-alt"></i></a>
                         </li>
+                        {% if invoice %}
+                        <li class="breadcrumb-item"><a href="{% url 'invoice_list' %}">Invoices</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Invoice #{{ invoice.invoice_number }}</li>
+                        {% else %}
                         <li class="breadcrumb-item active" aria-current="page">Invoice</li>
+                        {% endif %}
                     </ol>
                 </nav>
             </div>
-            <!--DStart breadcrumb-->
             <div class="ms-auto">
                 <div class="btn-group">
-                    <button type="button" class="btn btn-primary">Settings</button>
-                    <button type="button" class="btn btn-primary split-bg-primary dropdown-toggle dropdown-toggle-split"
-                        data-bs-toggle="dropdown"> <span class="visually-hidden">Toggle Dropdown</span>
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-lg-end"> <a class="dropdown-item"
-                            href="javascript:;">Action</a>
-                        <a class="dropdown-item" href="javascript:;">Another action</a>
-                        <a class="dropdown-item" href="javascript:;">Something else here</a>
-                        <div class="dropdown-divider"></div> <a class="dropdown-item" href="javascript:;">Separated
-                            link</a>
-                    </div>
+                    <button type="button" class="btn btn-dark" onclick="window.print()"><i class="bx bx-printer"></i> Print</button>
                 </div>
             </div>
         </div>
         <!--end breadcrumb-->
-        <div class="card">
-            <div class="card-body">
-                <div id="invoice">
-                    <div class="toolbar hidden-print">
-                        <div class="text-end">
-                            <button type="button" class="btn btn-dark"><i class="fa fa-print"></i> Print</button>
-                            <button type="button" class="btn btn-danger"><i class="fa fa-file-pdf-o"></i> Export as
-                                PDF</button>
-                        </div>
-                        <hr>
-                    </div>
-                    <div class="invoice overflow-auto">
-                        <div style="min-width: 600px">
-                            <header>
-                                <div class="row">
-                                    <div class="col">
-                                        <a href="javascript:;">
-                                            <img src="{% static 'website/pics/miblogo.png' %}"  width="150" alt="">
-                                        </a>
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <div class="invoice overflow-auto">
+                    <div style="min-width: 600px">
+                        <header class="invoice-header">
+                            <div class="row align-items-center justify-content-between">
+                                <div class="col-auto">
+                                    <a href="{% url 'dashboard' %}">
+                                        <img src="{% static 'website/pics/miblogo.png' %}"  width="150" alt="MIB Logo">
+                                    </a>
+                                </div>
+                                <div class="col-auto text-end">
+                                    <h1 class="invoice-title mb-2">INVOICE</h1>
+                                    {% if order %}
+                                    <div class="invoice-status status-paid d-inline-block mb-2">{{ order.get_status_display|upper }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </header>
+                        <main>
+                            {% if order and items %}
+                            <div class="row contacts mb-5">
+                                <div class="col-md-6 company-details">
+                                    <h2 class="mb-3">MIB</h2>
+                                    <div class="mb-1"><i class="bx bx-map text-secondary me-2"></i>Kaba rd, Sendona hotel, Yangon</div>
+                                    <div class="mb-1"><i class="bx bx-phone text-secondary me-2"></i>(09) 740-026-727</div>
+                                    <div class="mb-1"><i class="bx bx-envelope text-secondary me-2"></i>company@example.com</div>
+                                </div>
+                                <div class="col-md-6 text-end customer-details">
+                                    <div class="mb-4">
+                                        <h3 class="mb-3">INVOICE TO</h3>
+                                        <h4 class="mb-1">{{ order.customer_name }}</h4>
+                                        {% if order.customer_address %}
+                                        <div class="mb-1 text-secondary">{{ order.customer_address }}</div>
+                                        {% endif %}
+                                        {% if order.customer_email %}
+                                        <div class="mb-1 text-secondary">{{ order.customer_email }}</div>
+                                        {% endif %}
                                     </div>
-                                    <div class="col company-details">
-                                        <h2 class="name">
-                                            <a target="_blank" href="javascript:;">
-                                                MIB
-                                            </a>
-                                        </h2>
-                                        <div>Kaba rd,Sendona hotel,Yangon</div>
-                                        <div>(09) 740-026-727</div>
-                                        <div>company@example.com</div>
+                                    <div class="mb-2">
+                                        <span class="fw-bold text-secondary">Invoice Number:</span> <span class="fw-bold ms-2">{{ invoice.invoice_number }}</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <span class="fw-bold text-secondary">Date Issued:</span> <span class="ms-2">{{ invoice.created_at|date:"d/m/Y" }}</span>
+                                    </div>
+                                    <div>
+                                        <span class="fw-bold text-secondary">Order ID:</span> <span class="ms-2">#{{ order.id }}</span>
                                     </div>
                                 </div>
-                            </header>
-                            <main>
-                                <div class="row contacts">
-                                    <div class="col invoice-to">
-                                        <div class="text-gray-light">INVOICE TO:</div>
-                                        <h2 class="to">John Doe</h2>
-                                        <div class="address">796 Silver Harbour, TX 79273, US</div>
-                                        <div class="email"><a href="mailto:john@example.com">john@example.com</a>
-                                        </div>
-                                    </div>
-                                    <div class="col invoice-details">
-                                        <h1 class="invoice-id">INVOICE 3-2-1</h1>
-                                        <div class="date">Date of Invoice: 01/10/2018</div>
-                                        
-                                    </div>
-                                </div>
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th class="text-left">PRODUCT NAME</th>
-                                            <th class="text-right">PRICE</th>
-                                            <th class="text-right">QUANTITY</th>
-                                            <th class="text-right">TOTAL</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="no">04</td>
-                                            <td class="text-left">
-                                                <h3>
-                                                    <a target="_blank" href="javascript:;">
-                                                        LATTLE(HOT)
-                                                    </a>
-                                                </h3>
-                                               
-                                            </td>
-                                            <td class="unit">120,00KS</td>
-                                            <td class="qty">2</td>
-                                            <td class="total">240,00KS</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="no">02</td>
-                                            <td class="text-left">
-                                                <h3>LATTLE(ICE)</h3>
-                                            </td>
-                                            <td class="unit">130,00KS</td>
-                                            <td class="qty">1</td>
-                                            <td class="total">130,00KS</td>
-                                        </tr>
-                                        
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <td colspan="2"></td>
-                                            <td colspan="2">SUBTOTAL</td>
-                                            <td>370,00KS</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2"></td>
-                                            <td colspan="2">TAX 3%</td>
-                                            <td>111,0KS</td>
-                                        </tr>
-                                        <tr>
-                                            <td colspan="2"></td>
-                                            <td colspan="2">GRAND TOTAL</td>
-                                            <td>381,10KS</td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                                <div class="thanks">Thank you!</div>
-                                
-                            </main>
-                            <footer>Invoice was created on a computer and is valid without the signature and seal.
-                            </footer>
-                        </div>
-                        <!--DO NOT DELETE THIS div. IT is responsible for showing footer always at the bottom-->
-                        <div></div>
+                            </div>
+                            <table class="table table-striped invoice-table">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">#</th>
+                                        <th class="text-left">PRODUCT NAME</th>
+                                        <th class="text-right">PRICE</th>
+                                        <th class="text-right">QUANTITY</th>
+                                        <th class="text-right">TOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in items %}
+                                    <tr>
+                                        <td class="no text-center">{{ forloop.counter }}</td>
+                                        <td class="text-left">
+                                            <h5 class="mb-0">{{ item.product.name }}</h5>
+                                        </td>
+                                        <td class="unit text-right">{{ item.price }} KS</td>
+                                        <td class="qty text-right">{{ item.quantity }}</td>
+                                        <td class="total text-right fw-bold">{{ item.total_price }} KS</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" class="text-end fw-bold">Subtotal</td>
+                                        <td class="text-end fw-bold">{{ order.subtotal }} KS</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-end fw-bold">Tax ({{ order.tax_rate }}%)</td>
+                                        <td class="text-end fw-bold">{{ order.tax|floatformat:2 }} KS</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td colspan="3" class="text-end">GRAND TOTAL</td>
+                                        <td class="text-end text-success fs-5">{{ order.grand_total|floatformat:2 }} KS</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            {% else %}
+                            <div class="text-center py-5">
+                                <div class="text-secondary mb-4">No invoice data available yet. Please create an order first.</div>
+                                <a href="{% url 'shop' %}" class="btn btn-primary">Go to Shop</a>
+                            </div>
+                            {% endif %}
+                            <div class="thanks text-center mt-5 mb-4">
+                                <h4 class="text-success mb-0">Thank you for your purchase!</h4>
+                            </div>
+                            
+                        </main>
+                        <footer class="text-center text-secondary border-top pt-3">
+                            Invoice was created on a computer and is valid without the signature and seal.
+                        </footer>
                     </div>
+                    <div></div>
                 </div>
             </div>
         </div>

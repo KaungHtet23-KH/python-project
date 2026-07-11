@@ -36,7 +36,12 @@ urlpatterns = [
     path('finished/<int:id>/', finished, name='finished'),
     path('active/<int:id>/', active_status, name='active_status'),
     path('about/',about,name='about'),
+    path('invoices/list/',invoice,name='invoice_list'),
+    path('invoice/create/', create_invoice, name='create_invoice'),
     path('invoice/',invoice,name='invoice'),
+    path('invoice/detail/<int:invoice_id>/', invoice_detail, name='invoice_detail'),
+    path('orders/', order_list, name='order_list'),
+    path('checkout/', checkout, name='checkout'),
     #Blog
     path('blog/',blog,name='blog'),
     path('blog/detail/<int:id>',blog_detail,name='blogef'),

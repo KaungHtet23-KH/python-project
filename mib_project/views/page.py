@@ -1,10 +1,12 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from django.contrib import messages
-from mib.models import CartItemModel,CartModel,CategoryModel,CoffeeModel,Brand,Blog
+from mib.models import CartItemModel,CartModel,CategoryModel,CoffeeModel,Brand,Blog,Order,OrderItem,Invoice
 from django.contrib.auth.decorators import login_required,permission_required
 from mib.models import CartItemModel,CartModel,CategoryModel,CoffeeModel,Profile,TeamMember,Table,Blog,Tag,Reservation,Review,Feedback
 from django.db.models import Q, Sum, Count
 from django.core.paginator import Paginator
+from django.utils import timezone
+from decimal import Decimal
 
 
 def index(request):
@@ -295,3 +297,55 @@ def update_cart_quantity(request, id, action):
             return redirect('cart')
     item.save()
     return redirect('cart')
+
+
+@login_required
+def checkout(request):
+    cart = get_object_or_404(CartModel, user=request.user)
+    items = cart.item.all()
+    if not items.exists():
+        messages.error(request, 'Your cart is empty')
+        return redirect('cart')
+    
+    total_price = sum(item.total_price for item in items)
+    tax = total_price * Decimal('0.03')
+    grand_total = total_price + tax
+    
+    if request.method == 'POST':
+        customer_name = request.POST.get('customer_name', request.user.username)
+        customer_email = request.POST.get('customer_email', '')
+        customer_address = request.POST.get('customer_address', '')
+        
+        order = Order.objects.create(
+            user=request.user,
+            customer_name=customer_name,
+            customer_email=customer_email,
+            customer_address=customer_address,
+            status='paid'
+        )
+        
+        for cart_item in items:
+            OrderItem.objects.create(
+                order=order,
+                product=cart_item.product,
+                quantity=cart_item.quantity,
+                price=cart_item.product.price
+            )
+        
+        invoice_number = f'INV-{timezone.now().year}-{order.id:05d}'
+        invoice = Invoice.objects.create(
+            order=order,
+            invoice_number=invoice_number
+        )
+        
+        cart.item.all().delete()
+        
+        messages.success(request, 'Order placed successfully!')
+        return redirect('invoice_detail', invoice_id=invoice.id)
+    
+    return render(request, 'website/checkout.html', {
+        'items': items,
+        'total_price': total_price,
+        'tax': tax,
+        'grand_total': grand_total
+    })

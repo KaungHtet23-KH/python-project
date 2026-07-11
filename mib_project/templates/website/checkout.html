@@ -1,0 +1,121 @@
+{% extends 'website/components/base.html' %}
+{% load static %}
+{% block body %}
+
+<!-- Premium Breadcrumb -->
+<section class="premium-breadcrumb-shop bg-light py-80" style="margin-top: 4rem;">
+    <div class="container mt-header">
+        <div class="row mt-5">
+            <div class="col-12 text-center mt-5">
+                <h1 class="display-4 font-weight-bold mb-10">Checkout</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center bg-transparent p-0">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-muted">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'cart' %}" class="text-muted">Cart</a></li>
+                        <li class="breadcrumb-item text-primary" aria-current="page">Checkout</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Checkout Area -->
+<section class="checkout-area py-120">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="checkout-form-card p-40 rounded-30 shadow-soft border bg-white">
+                    <h3 class="mb-30 border-bottom m-3 pb-20">Billing Details</h3>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Full Name</label>
+                                <input type="text" name="customer_name" class="form-control" value="{{ user.username }}"
+                                    required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" name="customer_email" class="form-control" value="{{ user.email }}">
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label fw-bold">Address</label>
+                                <textarea name="customer_address" class="form-control" rows="3"
+                                    placeholder="Enter your address"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-checkout-premium w-100 mt-4">
+                            Place Order <i class="fas fa-arrow-right ml-10"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="summary-card p-40 rounded-30 shadow-soft border bg-white">
+                    <h3 class="mb-30 border-bottom m-3 pb-20">Order Summary</h3>
+                    <ul class="list-unstyled mb-35">
+                        {% for item in items %}
+                        <li class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">{{ item.product.name }} (x{{ item.quantity }})</span>
+                            <span class="font-weight-bold">{{ item.total_price }}Ks</span>
+                        </li>
+                        {% endfor %}
+                        <li class="d-flex justify-content-between mb-20 border-top pt-3 mt-3">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="font-weight-bold">{{ total_price|floatformat:2 }}Ks</span>
+                        </li>
+                        <li class="d-flex justify-content-between m-2 mb-20">
+                            <span class="text-muted">Tax (3%)</span>
+                            <span class="text-success font-weight-bold">{{ tax|floatformat:2 }}Ks</span>
+                        </li>
+                        <li class="d-flex justify-content-between m-2 border-top pt-25 mt-25">
+                            <span class="h4 font-weight-bold">Grand Total</span>
+                            <span class="h4 font-weight-bold text-primary">{{ grand_total|floatformat:2 }}Ks</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --coffee-gold: #c7a17a;
+        --coffee-dark: #101010;
+        --soft-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+    }
+
+    .rounded-30 {
+        border-radius: 30px;
+    }
+
+    .shadow-soft {
+        box-shadow: var(--soft-shadow);
+    }
+
+    .btn-checkout-premium {
+        display: block;
+        background: var(--coffee-dark);
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.4s;
+        border: none;
+    }
+
+    .btn-checkout-premium:hover {
+        background: var(--coffee-gold);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(199, 161, 122, 0.3);
+        color: #fff;
+    }
+</style>
+
+{% endblock body %}

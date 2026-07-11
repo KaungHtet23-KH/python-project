@@ -98,10 +98,12 @@
 			<a class="has-arrow" href="javascript:;">
 				<div class="parent-icon"><i class="bx bx-file"></i>
 				</div>
-				<div class="menu-title">Invoice</div>
+				<div class="menu-title">Sales</div>
 			</a>
 			<ul>
-				<li> <a href="{% url 'invoice' %}"><i class="bx bx-receipt"></i>Invoice</a>
+				<li> <a href="{% url 'order_list' %}"><i class="bx bx-cart"></i>Orders</a>
+				</li>
+				<li> <a href="{% url 'invoice_list' %}"><i class="bx bx-receipt"></i>Invoices</a>
 				</li>
 
 			</ul>
